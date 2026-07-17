@@ -15,7 +15,6 @@ export default function Footer() {
     if (!email) return;
 
     toast.success("📧 Thank you for subscribing to Santa Cruz news!", {
-      position: "bottom-right",
       autoClose: 3000,
       theme: "dark",
     });

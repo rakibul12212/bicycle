@@ -12,12 +12,71 @@
   transition: var(--transition-smooth);
 }
 
+.promoBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background-color: var(--accent-red);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  z-index: 1000;
+}
+
+.promoBar a {
+  text-decoration: underline;
+  font-weight: 700;
+  margin-left: 0.5rem;
+}
+
+.headerWithPromo {
+  top: 40px;
+}
+
 .scrolled {
-  background: rgba(10, 10, 10, 0.85);
+  top: 0 !important;
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
   height: 70px;
+}
+
+.megaMenuOpen {
+  background-color: white !important;
+  border-bottom: 1px solid #eaeaea !important;
+}
+
+/* Text Theme Classes */
+.themeLightText .logo,
+.themeLightText .navLink,
+.themeLightText .actionIcon,
+.themeLightText .hamburger {
+  color: white;
+}
+
+.themeDarkText .logo,
+.themeDarkText .navLink,
+.themeDarkText .actionIcon,
+.themeDarkText .hamburger {
+  color: #111;
+}
+
+.themeLightText .navLink:hover,
+.themeLightText .actionIcon:hover,
+.themeLightText .hamburger:hover {
+  opacity: 0.7;
+}
+
+.themeDarkText .navLink:hover,
+.themeDarkText .actionIcon:hover,
+.themeDarkText .hamburger:hover {
+  color: var(--accent-red);
 }
 
 .container {
@@ -25,69 +84,71 @@
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  width: 100%;
+}
+
+.leftSection, .centerSection, .rightSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.leftSection {
+  justify-content: flex-start;
+}
+
+.centerSection {
+  justify-content: center;
+}
+
+.rightSection {
+  justify-content: flex-end;
 }
 
 .logo {
-  color: var(--text-primary);
   display: flex;
   align-items: center;
   z-index: 1001;
+  transition: var(--transition-smooth);
 }
 
 .logoSvg {
-  width: 190px;
-  height: 35px;
+  width: 200px;
+  height: 40px;
 }
 
 .navDesktop {
   display: flex;
   align-items: center;
   gap: 2.5rem;
+  height: 100%;
+}
+
+.navItemWrapper {
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .navLink {
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--text-secondary);
   padding: 0.5rem 0;
   position: relative;
-}
-
-.navLink:hover {
-  color: var(--text-primary);
-}
-
-.navLink::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--accent-red);
-  transition: var(--transition-smooth);
-}
-
-.navLink:hover::after, .active::after {
-  width: 100%;
-}
-
-.active {
-  color: var(--text-primary);
+  transition: var(--transition-fast);
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
   z-index: 1001;
 }
 
 .actionIcon {
-  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -97,17 +158,12 @@
   transition: var(--transition-fast);
 }
 
-.actionIcon:hover {
-  background-color: var(--bg-tertiary);
-  transform: scale(1.05);
-}
-
 .cartBadge {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: 0px;
+  right: -2px;
   background-color: var(--accent-red);
-  color: var(--text-primary);
+  color: white;
   font-size: 0.65rem;
   font-family: var(--font-heading);
   font-weight: 800;
@@ -118,21 +174,226 @@
   align-items: center;
   justify-content: center;
   padding: 0 4px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
 
 .hamburger {
   display: none;
-  color: var(--text-primary);
   align-items: center;
   justify-content: center;
   padding: 0.4rem;
   transition: var(--transition-fast);
+  margin-right: 1rem;
 }
 
-.hamburger:hover {
-  transform: scale(1.05);
+/* Mega Menu Dropdown */
+.megaMenuContainer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #f8f8f8;
+  border-top: 1px solid #eaeaea;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: var(--transition-smooth);
+  z-index: 800;
+  display: flex;
+  justify-content: center;
 }
+
+.megaMenuVisible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.megaMenuInner {
+  display: flex;
+  width: 100%;
+  min-height: 450px;
+  background-color: transparent;
+  padding: 0 2rem; /* Matches header container padding */
+}
+
+.megaSidebar {
+  width: 300px;
+  background-color: white;
+  padding: 2rem 2rem 2rem 0; /* Left padding 0 so text aligns perfectly with BIKES */
+  border-right: 1px solid #eaeaea;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.megaCatList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.megaCatLink {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-fast);
+}
+
+.megaCatLink:hover {
+  color: var(--accent-red);
+}
+
+.megaCatActive {
+  color: #111;
+}
+
+.megaCatIcon {
+  color: var(--accent-red);
+  font-size: 1.2rem;
+}
+
+.megaPromoCard {
+  position: relative;
+  height: 150px;
+  background-image: url('/images/landing/rider-small.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.megaPromoOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1));
+}
+
+.megaPromoContent {
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+.megaPromoContent h4 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.megaPromoContent a {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.megaRightPanel {
+  flex: 1;
+  background-color: #f5f5f5;
+  padding: 4rem 0 4rem 4rem; /* Right padding 0 to align background with edge of container (cart icon) */
+}
+
+.megaCategoryHeader {
+  margin-bottom: 3rem;
+  max-width: 600px;
+}
+
+.megaCategoryHeader h2 {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #111;
+  margin-bottom: 1rem;
+}
+
+.megaCategoryHeader p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.megaExploreLink {
+  color: var(--accent-red);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.megaExploreIcon {
+  font-size: 1.2rem;
+}
+
+.megaExploreLink:hover {
+  text-decoration: underline;
+}
+
+.megaBikeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.megaBikeCard {
+  background: white;
+  display: flex;
+  padding: 1.5rem;
+  gap: 1.5rem;
+  align-items: center;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+.megaBikeCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.megaBikeImgBox {
+  flex: 0 0 150px;
+}
+
+.megaBikeImgBox img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.megaBikeInfo h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 0.25rem;
+}
+
+.megaBikeInfo span {
+  display: block;
+  font-size: 0.75rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+}
+
+.megaBikeInfo p {
+  font-size: 0.85rem;
+  color: #555;
+}
+
 
 /* Mobile Menu */
 .mobileMenu {
@@ -141,7 +402,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: var(--bg-primary);
+  background-color: #111;
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -150,7 +411,7 @@
   opacity: 0;
   pointer-events: none;
   transform: translateY(-20px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: var(--transition-smooth);
 }
 
 .mobileMenuOpen {
@@ -168,25 +429,42 @@
 
 .mobileNavLink {
   font-family: var(--font-heading);
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--text-primary);
+  color: white;
   transition: var(--transition-fast);
 }
 
 .mobileNavLink:hover {
   color: var(--accent-red);
-  transform: scale(1.05);
+}
+
+@media (max-width: 1024px) {
+  .navDesktop {
+    gap: 1.5rem;
+  }
 }
 
 @media (max-width: 768px) {
   .navDesktop {
     display: none;
   }
-
+  
   .hamburger {
     display: flex;
+  }
+  
+  .hideMobile {
+    display: none;
+  }
+  
+  .logoSvg {
+    width: 150px;
+  }
+  
+  .megaMenuContainer {
+    display: none !important; /* Hide mega menu on mobile */
   }
 }

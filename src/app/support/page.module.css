@@ -1,0 +1,258 @@
+.supportPage {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 90vh;
+  min-height: 600px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroTitle {
+  font-size: 5.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  color: white;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+/* Intro */
+.introText {
+  text-align: center;
+  padding: 4rem 2rem 2rem;
+  font-size: 1.15rem;
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0 auto;
+  color: #111;
+  line-height: 1.6;
+}
+
+/* Main Setup Video */
+.mainVideoSection {
+  padding: 0 2rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.videoCard {
+  width: 100%;
+  max-width: 900px;
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.videoCard:hover {
+  opacity: 0.9;
+}
+
+.videoOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+
+.videoContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.videoTitle {
+  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.playBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 0.5rem 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.playBtn:hover {
+  background: white;
+  color: black;
+}
+
+/* Setup Guides List */
+.guidesSection {
+  padding: 2rem 2rem 6rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  color: black;
+}
+
+.guideItem {
+  display: flex;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  align-items: center;
+}
+
+.guideImg {
+  flex: 0 0 350px;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.guideInfo {
+  flex: 1;
+}
+
+.guideTitle {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: black;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.guideDesc {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.guideBtn {
+  border: 1px solid #ddd;
+  background: white;
+  color: black;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.guideBtn:hover {
+  border-color: black;
+}
+
+/* Bottom Cards */
+.bottomCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding: 0 2rem 6rem;
+}
+
+.bCard {
+  height: 350px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  color: white;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.bCard:hover {
+  transform: translateY(-5px);
+}
+
+.bCardOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 50%);
+}
+
+.bCardContent {
+  position: relative;
+  z-index: 2;
+}
+
+.bCardContent h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.bCardContent p {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 4rem;
+  }
+  .guideItem {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .guideImg {
+    flex: 1;
+    width: 100%;
+    height: 250px;
+  }
+  .bottomCards {
+    grid-template-columns: 1fr;
+  }
+}

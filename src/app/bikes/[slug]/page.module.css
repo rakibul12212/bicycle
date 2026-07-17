@@ -1,0 +1,631 @@
+.detailPage {
+  background-color: white;
+  color: #111;
+  padding-top: var(--header-height);
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  padding: 1rem 0;
+  font-size: 0.75rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  color: #666;
+}
+
+.breadcrumb a {
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+  color: #111;
+}
+
+.breadcrumb span {
+  margin: 0 0.5rem;
+  color: #ccc;
+}
+
+/* Hero Section */
+.heroSection {
+  display: flex;
+  gap: 4rem;
+  padding-bottom: 6rem;
+  align-items: flex-start;
+}
+
+.heroImageCol {
+  flex: 0 0 60%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f8f8;
+  height: 600px;
+  position: sticky;
+  top: 100px;
+}
+
+.heroMainImage {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+.heroConfigCol {
+  flex: 1;
+  padding-top: 1rem;
+}
+
+.bikeTitle {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.bikeSubtitle {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.keySpecsList {
+  list-style: disc inside;
+  font-size: 0.85rem;
+  color: #444;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+/* Option Groups */
+.optionLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.optionLabel span {
+  font-weight: 400;
+  color: #666;
+  text-transform: none;
+}
+
+.colorGroup {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.colorBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-hex);
+  border: 2px solid transparent;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: all 0.2s;
+}
+
+.colorBtnActive {
+  outline-color: #111;
+}
+
+.sizeGroup {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.sizeBtn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sizeBtn:hover {
+  border-color: #111;
+}
+
+.sizeBtnActive {
+  background-color: #111;
+  color: white;
+  border-color: #111;
+}
+
+/* Build Kit Dropdown / Info */
+.kitSelector {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  background: white;
+}
+
+/* Action Buttons */
+.actionGroup {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.addToCartBtn {
+  flex: 1;
+  background-color: #111;
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.addToCartBtn:hover {
+  background-color: var(--accent-red);
+}
+
+.findStoreBtn {
+  flex: 1;
+  background-color: white;
+  color: #111;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1rem;
+  border: 1px solid #111;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.findStoreBtn:hover {
+  background-color: #f5f5f5;
+}
+
+/* Trust List */
+.trustList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #555;
+  border-top: 1px solid #eee;
+  padding-top: 2rem;
+}
+
+.trustList li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trustList svg {
+  color: var(--accent-red);
+}
+
+/* At a Glance Section */
+.atAGlance {
+  background-color: #f8f8f8;
+  padding: 6rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.splitWheels {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 800px;
+  height: 250px;
+  margin-bottom: 3rem;
+}
+
+.wheelHalf {
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.wheelImg {
+  position: absolute;
+  height: 250%;
+  /* scale it up to fake a close up */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.wheelLeft {
+  left: -20%;
+}
+
+.wheelRight {
+  right: -20%;
+}
+
+.statsRow {
+  display: flex;
+  justify-content: center;
+  gap: 6rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.statLabel {
+  font-size: 0.7rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  color: #666;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: #111;
+}
+
+.statDesc {
+  max-width: 700px;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Standout Features */
+.standoutSection {
+  background-color: #1a1a1a;
+  color: white;
+  padding: 6rem 0;
+}
+
+.sectionTitleDark {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.sectionSubDark {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 3rem;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.featureCard {
+  background-color: #222;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.featureImg {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.featureText {
+  padding: 1.5rem;
+}
+
+.featureText h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* Dig Deep */
+.digDeepSection {
+  background-color: white;
+  padding: 6rem 0;
+}
+
+.sectionTitleLight {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+  color: #111;
+}
+
+.sectionSubLight {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 3rem;
+}
+
+.digDeepGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.digDeepCard {
+  position: relative;
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  color: white;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.digDeepCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 50%);
+  transition: background 0.3s ease;
+}
+
+.digDeepCard:hover::before {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2) 50%);
+}
+
+.digDeepContent {
+  position: relative;
+  z-index: 2;
+}
+
+.digDeepContent h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.digDeepContent span {
+  font-size: 0.75rem;
+  color: var(--accent-red);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Action Shot */
+.actionShotSection {
+  padding: 0 0 6rem;
+}
+
+.actionShotImg {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+}
+
+/* Other Builds */
+.otherBuildsSection {
+  background-color: white;
+  padding: 0 0 6rem;
+}
+
+.otherBuildsGrid {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 2rem;
+  scroll-snap-type: x mandatory;
+}
+
+.otherBikeCard {
+  flex: 0 0 24%;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.otherBikeImgContainer {
+  background: #f8f8f8;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.otherBikeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.otherBikeInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.oBikeName {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.oBikePrice {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+/* Specs Tables */
+.specsSection {
+  background-color: #f8f8f8;
+  padding: 6rem 0;
+}
+
+.specsContainer {
+  display: flex;
+  gap: 4rem;
+}
+
+.specsCol,
+.geometryCol {
+  flex: 1;
+}
+
+.sectionHeading {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.geomSizeBadge {
+  background: #111;
+  color: white;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.geomIntro {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+.tableWrapper {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.specsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specsTable td {
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.specsTable tr:last-child td {
+  border-bottom: none;
+}
+
+.specsTable td:first-child {
+  font-weight: 600;
+  width: 35%;
+  color: #444;
+}
+
+.geomGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.geomCard {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.geomLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #666;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.geomValue {
+  font-size: 1.25rem;
+  font-family: var(--font-heading);
+}
+
+@media (max-width: 1024px) {
+  .heroSection {
+    flex-direction: column;
+  }
+
+  .heroImageCol {
+    position: relative;
+    top: 0;
+    width: 100%;
+  }
+
+  .specsContainer {
+    flex-direction: column;
+  }
+
+  .statsRow {
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .featureGrid,
+  .digDeepGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .otherBikeCard {
+    flex: 0 0 85%;
+  }
+
+  .splitWheels {
+    height: 150px;
+  }
+}

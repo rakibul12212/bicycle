@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
       <body>
         <CartProvider>
           <Navbar />
-          <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', paddingTop: 'var(--header-height)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
             <main style={{ flex: '1 0 auto' }}>
               {children}
             </main>
@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
           </div>
           <CartDrawer />
           <ToastContainer
-            position="bottom-right"
+            position="top-right"
             autoClose={3000}
             hideProgressBar={false}
             newestOnTop={false}

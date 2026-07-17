@@ -1,0 +1,195 @@
+.aboutPage {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 90vh;
+  min-height: 600px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.heroTitle {
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  color: white;
+  font-family: var(--font-heading);
+}
+
+/* Standard Section */
+.splitSection {
+  display: flex;
+  padding: 6rem 2rem;
+  gap: 4rem;
+  align-items: center;
+  background-color: white;
+  color: black;
+}
+
+.splitSectionRev {
+  flex-direction: row-reverse;
+}
+
+.textContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.imageContent {
+  flex: 1;
+}
+
+.imageContent img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  color: black;
+  line-height: 1.1;
+}
+
+.sectionText {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.redLabel {
+  color: var(--accent-red);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.exploreLink {
+  color: var(--accent-red);
+  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+.exploreLink:hover {
+  text-decoration: underline;
+}
+
+/* Wide Image with Overlay Text */
+.bannerSection {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+}
+
+.bannerOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.8), transparent);
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 10;
+  color: white;
+  max-width: 500px;
+  padding: 0 4rem;
+}
+
+.bannerTitle {
+  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.bannerText {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: #eee;
+}
+
+/* Reserve Wheels Grid */
+.gridSection {
+  display: flex;
+  padding: 6rem 2rem;
+  gap: 4rem;
+  align-items: center;
+  background-color: white;
+}
+
+.gridContent {
+  flex: 1;
+}
+
+.imageGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.imageGrid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 3.5rem;
+  }
+  .splitSection, .splitSectionRev, .gridSection {
+    flex-direction: column;
+    padding: 4rem 1.5rem;
+  }
+  .bannerContent {
+    padding: 0 2rem;
+  }
+}

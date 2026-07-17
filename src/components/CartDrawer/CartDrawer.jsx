@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { IoClose, IoTrashOutline, IoAdd, IoRemove } from 'react-icons/io5';
 import { toast } from 'react-toastify';
 import { useCart } from '@/context/CartContext';
@@ -18,6 +19,7 @@ export default function CartDrawer() {
     clearCart
   } = useCart();
 
+  const router = useRouter();
   const drawerRef = useRef(null);
 
   useEffect(() => {
@@ -39,24 +41,13 @@ export default function CartDrawer() {
   }, [isCartOpen, setIsCartOpen]);
 
   const handleCheckout = () => {
-    toast.success("🚀 Checkout Simulation Successful! Thank you for buying Santa Cruz.", {
-      position: "top-center",
-      autoClose: 5000,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-      theme: "dark",
-    });
-    clearCart();
     setIsCartOpen(false);
+    router.push('/checkout');
   };
 
   const handleRemove = (item) => {
     removeFromCart(item.id, item.color.name, item.size, item.kit.name);
     toast.info(`Removed ${item.name} from cart`, {
-      position: "bottom-right",
       autoClose: 2000,
       theme: "dark"
     });

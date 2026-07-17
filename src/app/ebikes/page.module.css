@@ -1,0 +1,244 @@
+.ebikesPage {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 90vh;
+  min-height: 600px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroTitle {
+  font-size: 6rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  color: white;
+  font-family: var(--font-heading);
+}
+
+.heroBtn {
+  background-color: white !important;
+  color: black !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.heroBtn:hover {
+  background-color: #f0f0f0 !important;
+}
+
+.introText {
+  text-align: center;
+  padding: 4rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  max-width: 800px;
+  margin: 0 auto;
+  color: #111;
+  font-family: var(--font-body);
+}
+
+/* Give me the boost section */
+.boostSection {
+  display: flex;
+  gap: 4rem;
+  padding: 0 2rem 6rem;
+  align-items: center;
+}
+
+.boostLeft {
+  flex: 1;
+}
+
+.boostRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.largeImage {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.redLabel {
+  color: var(--accent-red);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.boostTitle {
+  font-size: 3rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  color: black;
+}
+
+.boostText {
+  color: #555;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.smallImage {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Lineup Section */
+.lineupSection {
+  padding: 4rem 2rem;
+  background-color: white;
+}
+
+.lineupTitle {
+  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  color: black;
+}
+
+.bikeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.bikeCard {
+  border: 1px solid #eaeaea;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+
+.bikeCard:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.bikeImage {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  margin-bottom: 1.5rem;
+}
+
+.bikeInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.bikeTravel {
+  color: #888;
+  font-size: 0.75rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.bikeName {
+  font-size: 1.75rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: black;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.bikeDesc {
+  color: #555;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.bikeLink {
+  color: var(--accent-red);
+  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.bikeLink:hover {
+  text-decoration: underline;
+}
+
+/* Action Carousel */
+.actionCarousel {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  margin-bottom: 6rem;
+}
+
+.arrowBtn {
+  background: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.arrowBtn:hover {
+  background: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 3.5rem;
+  }
+  .boostSection {
+    flex-direction: column;
+  }
+  .bikeGrid {
+    grid-template-columns: 1fr;
+  }
+}

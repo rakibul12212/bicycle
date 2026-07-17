@@ -10,7 +10,7 @@
   z-index: 990;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: var(--transition-smooth);
 }
 
 .backdropOpen {
@@ -31,7 +31,7 @@
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: var(--transition-smooth);
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
 }
 

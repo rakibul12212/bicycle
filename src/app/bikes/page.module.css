@@ -1,0 +1,374 @@
+.bikesPage {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Banner */
+.banner {
+  position: relative;
+  height: 35vh;
+  min-height: 250px;
+  background-color: var(--bg-secondary);
+  background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('/images/bikes/nomad-olive.png');
+  background-size: cover;
+  background-position: center 30%;
+  display: flex;
+  align-items: center;
+}
+
+.bannerOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(229, 25, 55, 0.1) 0%, transparent 80%);
+  pointer-events: none;
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 10;
+}
+
+.bannerTitle {
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.bannerDesc {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+
+/* Main Layout */
+.mainContent {
+  padding: 4rem 0;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.mobileFilterToggle {
+  display: none;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+/* Sidebar Filters */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  position: sticky;
+  top: 100px;
+}
+
+.sidebarHeader {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebarHeader h3 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: 1.25rem;
+}
+
+.closeFiltersBtn {
+  color: var(--text-secondary);
+}
+
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filterTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filterBtn {
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+.filterBtn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+}
+
+.filterBtnActive {
+  color: var(--text-primary);
+  background-color: var(--accent-red);
+  font-weight: 600;
+}
+
+.filterBtnActive:hover {
+  background-color: var(--accent-red-hover);
+}
+
+.clearBtn {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--accent-red);
+  align-self: flex-start;
+  transition: var(--transition-fast);
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--accent-red);
+}
+
+.clearBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* Grid Container */
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.noResults {
+  text-align: center;
+  padding: 5rem 2rem;
+  background-color: var(--bg-tertiary);
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.noResults h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.noResults p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.bikeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.bikeCard {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.bikeCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+.cardImgLink {
+  display: block;
+  overflow: hidden;
+}
+
+.cardImg {
+  height: 220px;
+  width: 100%;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.bikeCard:hover .cardImg {
+  transform: scale(1.03);
+}
+
+.categoryBadge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--border-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.cardInfo {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.25rem;
+}
+
+.bikeName {
+  font-size: 1.4rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.bikePrice {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.bikeTagline {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.bikeSpecs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem 0;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.specItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.specItem span {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.cardActions {
+  margin-top: auto;
+}
+
+.actionBtn {
+  width: 100%;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .mainContent {
+    grid-template-columns: 200px 1fr;
+    gap: 1.5rem;
+  }
+  
+  .bikeGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner {
+    height: 25vh;
+    min-height: 180px;
+  }
+
+  .bannerTitle {
+    font-size: 2.5rem;
+  }
+
+  .bannerDesc {
+    font-size: 0.95rem;
+  }
+
+  .mainContent {
+    grid-template-columns: 1fr;
+    padding: 2rem 0;
+  }
+
+  .mobileFilterToggle {
+    display: inline-flex;
+  }
+
+  /* Slide out filters on mobile */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-primary);
+    z-index: 1050;
+    padding: 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .sidebarHeader {
+    display: flex;
+  }
+}

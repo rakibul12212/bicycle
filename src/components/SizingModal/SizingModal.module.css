@@ -1,0 +1,299 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.modal {
+  background-color: white;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2rem 2rem 1rem;
+}
+
+.titleArea {
+  display: flex;
+  flex-direction: column;
+}
+
+.bikeName {
+  font-size: 0.75rem;
+  color: #666;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.titleArea h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111;
+  text-transform: uppercase;
+}
+
+.closeBtn {
+  background-color: #222;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.closeBtn:hover {
+  background-color: black;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 2rem;
+  padding: 0 2rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #888;
+  padding: 1rem 0;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.activeTab {
+  color: #111;
+  border-bottom-color: var(--accent-red);
+}
+
+/* Content */
+.content {
+  padding: 2rem;
+}
+
+/* Sizing Grid */
+.sizingGrid {
+  display: flex;
+  gap: 4rem;
+}
+
+/* Accordion */
+.accordionCol {
+  flex: 0 0 35%;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+.introText {
+  font-size: 0.85rem;
+  color: #444;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.accItem {
+  border-top: 1px solid #eee;
+}
+.accItem:last-child {
+  border-bottom: 1px solid #eee;
+}
+
+.accHeader {
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #111;
+  cursor: pointer;
+  text-align: left;
+}
+.accHeader span {
+  font-weight: 400;
+  font-size: 1rem;
+  display: inline-block;
+  width: 16px;
+  text-align: center;
+}
+
+.accContent {
+  padding: 0 0 1rem 1.5rem;
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Visual Chart */
+.chartCol {
+  flex: 1;
+}
+
+.chartHeader {
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.chartBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.sizeRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sizeLabel {
+  width: 80px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #111;
+}
+
+.barTrack {
+  flex: 1;
+  height: 8px;
+  background-color: #f0f0f0;
+  position: relative;
+  border-radius: 4px;
+}
+
+.barFill {
+  position: absolute;
+  height: 100%;
+  background-color: var(--accent-red);
+  border-radius: 4px;
+}
+
+.heightLabelTop {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: #111;
+  white-space: nowrap;
+}
+
+.reachLabelBottom {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: #444;
+  white-space: nowrap;
+}
+
+/* Geometry Table */
+.geometryWrapper {
+  width: 100%;
+}
+
+.geomHeader {
+  text-align: right;
+  font-size: 0.75rem;
+  color: #111;
+  margin-bottom: 1rem;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.geomTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.geomTable th, .geomTable td {
+  padding: 1rem 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #eee;
+}
+
+.geomTable th {
+  background-color: #f8f8f8;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #111;
+}
+
+.geomTable td:first-child {
+  text-align: left;
+  color: #111;
+  white-space: nowrap;
+}
+
+.geomTable td:first-child strong {
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .sizingGrid {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .overlay {
+    padding: 1rem;
+  }
+  .header {
+    padding: 1.5rem 1.5rem 1rem;
+  }
+  .tabs {
+    padding: 0 1.5rem;
+  }
+  .content {
+    padding: 1.5rem;
+  }
+}
